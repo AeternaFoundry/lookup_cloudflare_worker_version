@@ -14,6 +14,14 @@ output "worker_version_lookup_assets" {
   description = "Map of assets values across all worker_version_lookup, keyed the same as var.worker_version_lookup except keys with no assets are omitted"
   value       = { for k, v in data.cloudflare_worker_version.worker_version_lookup : k => v.assets if v.assets != null && length(v.assets) > 0 }
 }
+output "worker_version_lookup_author_email" {
+  description = "Map of author_email values across all worker_version_lookup, keyed the same as var.worker_version_lookup except keys with no author_email are omitted"
+  value       = { for k, v in data.cloudflare_worker_version.worker_version_lookup : k => v.author_email if v.author_email != null && length(v.author_email) > 0 }
+}
+output "worker_version_lookup_author_id" {
+  description = "Map of author_id values across all worker_version_lookup, keyed the same as var.worker_version_lookup except keys with no author_id are omitted"
+  value       = { for k, v in data.cloudflare_worker_version.worker_version_lookup : k => v.author_id if v.author_id != null && length(v.author_id) > 0 }
+}
 output "worker_version_lookup_bindings" {
   description = "Map of bindings values across all worker_version_lookup, keyed the same as var.worker_version_lookup except keys with no bindings are omitted"
   value       = { for k, v in data.cloudflare_worker_version.worker_version_lookup : k => v.bindings if v.bindings != null && length(v.bindings) > 0 }
